@@ -18,7 +18,7 @@ function show(r,demo=false,development=false){
  const a=$('[data-dl-confirm]');a.removeAttribute('href');a.setAttribute('aria-disabled','true');
  const warning=$('[data-dl-expiry]');
  warning.hidden=!development;
- if(development)set('expiry-text',demo?'Interner Teststand ohne geprüften Ablaufmechanismus. Kein öffentlicher Download.': 'Nutzbar bis '+fmt(r.expiresUtc)+'. Vorwarnung '+r.warningDays+' Tage vorher; danach nur kurze Hörproben und Informationen, kein Musiknetz. Export und Wechsel bleiben verfügbar.');
+ if(development)set('expiry-text',demo?'Interner Teststand ohne geprüften Ablaufmechanismus. Kein öffentlicher Download.': 'Gültig, solange diese Version im offiziellen Gültigkeitskatalog geführt wird (in der Regel etwa drei Monate). Bei bestätigter Rücknahme nur kurze Hörproben und Informationen, kein Musiknetz. Export und Wechsel bleiben verfügbar.');
  if(selected){a.href=r.url;a.removeAttribute('aria-disabled')}
  dlg.showModal();
 }
@@ -28,7 +28,7 @@ function render(container,list,demo=false,development=false){
  list.forEach((r,i)=>{
   const card=el('article','release-card'+(i===0?' latest':''));card.append(el('span','pill',development?'Entwicklungsversion':i===0?'Aktuelle Version':'Ältere Version'),el('h3','',r.version),el('p','muted',demo?'Darstellungsbeispiel · interne Vorschau':'Offiziell freigegebene APK'));
   const meta=el('div','release-meta');meta.append(el('span','','Build '+r.versionCode),el('span','',size(r.bytes)),el('span','',fmt(r.builtUtc)),el('span','','Android 7+'));card.append(meta);
-  if(development)card.append(el('p','muted',demo?'Ablaufmechanismus noch nicht implementiert':expired(r)?'Abgelaufen am '+fmt(r.expiresUtc):'Nutzbar bis '+fmt(r.expiresUtc)));
+  if(development)card.append(el('p','muted',demo?'Interner Teststand':'Gültig bis zur bestätigten Rücknahme · in der Regel etwa drei Monate'));
   const b=el('button','button '+(i===0?'mint':'secondary'),demo?'Downloadfenster ansehen':'↓ APK herunterladen');b.type='button';b.disabled=!demo&&expired(r);if(b.disabled)b.textContent='Abgelaufen · kein Download';b.addEventListener('click',()=>show(r,demo,development));card.append(b);container.append(card);
  });
 }

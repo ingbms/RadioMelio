@@ -10,7 +10,7 @@ export function catalog(data,channel="stable"){
     if(!(development?/^\d+\.\d+\.\d+-dev$/:/^\d+\.\d+\.\d+$/).test(r.version)||!Number.isSafeInteger(r.versionCode)||r.versionCode<1||seen.has(r.versionCode)||names.has(r.version)||!utc(r.publishedUtc)||!utc(r.builtUtc)||!Number.isSafeInteger(r.bytes)||r.bytes<1||r.minSdk!==24||!/^[a-f0-9]{64}$/.test(r.sha256)||!/^[a-f0-9]{64}$/.test(r.signerSha256)||r.buildCode!==r.versionCode||r.url!==PREFIX+'v'+r.version+'/RadioMelio-'+r.version+'.apk')throw Error('release');
     if(Date.parse(r.publishedUtc)<Date.parse(r.builtUtc))throw Error('publication date');
     if(development){
-      if(r.expiryPolicy!==1||!utc(r.expiresUtc)||Date.parse(r.expiresUtc)<=Date.parse(r.publishedUtc)||!Number.isInteger(r.warningDays)||r.warningDays<1||r.warningDays>30)throw Error('development expiry');
+      if(r.expiryPolicy!==2||'expiresUtc' in r||'warningDays' in r)throw Error('development validity');
     }else if('expiresUtc' in r||'expiryPolicy' in r||'warningDays' in r)throw Error('stable expiry');
     seen.add(r.versionCode);names.add(r.version);
     return Object.freeze({...r});

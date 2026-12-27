@@ -1,1 +1,20 @@
-{"schema":1,"package":"de.radiomelio.radio","channel":"development","releases":[]}
+{
+  "schema": 1,
+  "package": "de.radiomelio.radio",
+  "channel": "development",
+  "releases": [
+    {
+      "version": "0.4.43-dev",
+      "versionCode": 79,
+      "builtUtc": "2026-12-27T17:39:28Z",
+      "publishedUtc": "2026-12-27T17:51:24Z",
+      "bytes": 42707759,
+      "minSdk": 24,
+      "sha256": "f019c7a1681694ceddc1bbf6268b47f0c23feaae0b7d6574c08a472ba7ff2587",
+      "signerSha256": "0d660490ef518c64cd6adaaf86e81efa4acae9b9828b3a608502668b3232fa82",
+      "buildCode": 79,
+      "url": "https://github.com/ingbms/RadioMelio/releases/download/v0.4.43-dev/RadioMelio-0.4.43-dev.apk",
+      "expiryPolicy": 2
+    }
+  ]
+}
