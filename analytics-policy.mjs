@@ -1,4 +1,4 @@
-// Count-only mode: no browser storage or identifiers. Activation requires separate approval.
+// Count-only mode: no browser storage or identifiers. Mandatory for public releases; local previews excluded.
 export const ENDPOINT = 'https://stats-radiomelio-web.unobex.de/count';
 const PATHS = new Set(['/RadioMelio/','/RadioMelio/de/','/RadioMelio/downloads/','/RadioMelio/docs/','/RadioMelio/changelog/','/RadioMelio/support/','/RadioMelio/privacy/','/RadioMelio/credits/','/RadioMelio/legal/']);
 export function eligible({enabled, host, path}) {

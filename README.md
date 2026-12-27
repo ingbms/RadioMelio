@@ -24,7 +24,7 @@
 
 **0.4.43-dev (Build 79)** – erstes öffentliches Development-Release, 42,71 MB.
 
-[**↓ APK herunterladen**](https://github.com/ingbms/RadioMelio/releases/download/v0.4.43-dev/RadioMelio-0.4.43-dev.apk) · [Release Notes und SHA-256](https://github.com/ingbms/RadioMelio/releases/tag/v0.4.43-dev) · [Downloadseite](https://ingbms.github.io/RadioMelio/downloads/#entwicklung)
+[**↓ APK herunterladen – offizieller Downloadbereich**](https://ingbms.github.io/RadioMelio/downloads/#entwicklung) · [Changelog](https://ingbms.github.io/RadioMelio/changelog/)
 
 Android 7 oder neuer; ARM64, ARM32 und x86_64. Gültig bis zur bestätigten Rücknahme, in der Regel etwa drei Monate. Die erste öffentliche APK hat eine andere Signatur als die internen Debug-Versionen. Vor einer erforderlichen Neuinstallation Daten sichern. Noch kein stabiles Release.
 
